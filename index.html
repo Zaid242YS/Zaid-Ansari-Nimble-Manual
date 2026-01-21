@@ -1,0 +1,1220 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>User Manual — Business & Entrepreneurship Blueprint App</title>
+  <style>
+    :root{
+      --bg:#07150f;
+      --panel:#0c2218;
+      --panel2:#0a1c14;
+      --ink:#f4fff9;
+      --muted:rgba(244,255,249,.72);
+      --muted2:rgba(244,255,249,.55);
+      --line:rgba(244,255,249,.14);
+      --line2:rgba(244,255,249,.10);
+      --accent:#2bd39a;
+      --accent2:#1aa879;
+      --shadow: 0 14px 40px rgba(0,0,0,.38);
+      --radius:16px;
+      --radius2:12px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background: radial-gradient(900px 500px at 20% 0%, rgba(43,211,154,.15), transparent 55%),
+                  radial-gradient(700px 420px at 100% 20%, rgba(26,168,121,.10), transparent 45%),
+                  linear-gradient(180deg, #04110b 0%, #07150f 65%, #05120c 100%);
+      color:var(--ink);
+      overflow:auto;
+    }
+
+    /* Header */
+    .topbar{
+      position:sticky; top:0; z-index:20;
+      background: linear-gradient(180deg, rgba(7,21,15,.92), rgba(7,21,15,.72));
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line2);
+    }
+    .topbar-inner{
+      max-width:1100px;
+      margin:0 auto;
+      padding:16px 16px 14px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:.2px;
+      line-height:1.25;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .dot{
+      width:9px;height:9px;border-radius:999px;
+      background:var(--accent);
+      box-shadow:0 0 0 4px rgba(43,211,154,.12);
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(12,34,24,.65);
+      color:var(--muted);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .sub{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.4;
+      max-width:75ch;
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .btn{
+      appearance:none;
+      border:1px solid var(--line);
+      background: rgba(12,34,24,.65);
+      color:var(--ink);
+      padding:9px 12px;
+      border-radius:999px;
+      font-size:12px;
+      cursor:pointer;
+      transition: transform .08s ease, border-color .15s ease, background .15s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+    .btn:hover{border-color: rgba(43,211,154,.55)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(43,211,154,.22), rgba(26,168,121,.16));
+      border-color: rgba(43,211,154,.45);
+    }
+
+    /* Layout */
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:14px 16px 20px;
+      display:grid;
+      grid-template-columns: 30% 70%;
+      gap:14px;
+      align-items:start;
+    }
+
+    /* TOC */
+    .toc{
+      background: linear-gradient(180deg, rgba(12,34,24,.80), rgba(10,28,20,.72));
+      border:1px solid var(--line2);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:sticky;
+      top:84px;
+      max-height: calc(100vh - 110px);
+      display:flex;
+      flex-direction:column;
+    }
+    .toc-head{
+      padding:14px 14px 10px;
+      border-bottom:1px solid var(--line2);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .toc-head h2{
+      margin:0;
+      font-size:13px;
+      letter-spacing:.35px;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .search{
+      width:100%;
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid var(--line2);
+      background: rgba(5,18,12,.55);
+      color:var(--ink);
+      outline:none;
+      font-size:12px;
+    }
+    .search::placeholder{color:rgba(244,255,249,.45)}
+    .toc-list{
+      padding:10px;
+      overflow:auto;
+    }
+    .toc-btn{
+      width:100%;
+      text-align:left;
+      border:1px solid var(--line2);
+      background: rgba(5,18,12,.35);
+      color:var(--ink);
+      padding:12px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: border-color .15s ease, background .15s ease, transform .08s ease;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+      user-select:none;
+    }
+    .toc-btn:hover{border-color: rgba(43,211,154,.55)}
+    .toc-btn:active{transform: translateY(1px)}
+    .toc-btn .left{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:0;
+    }
+    .icon{
+      width:28px;height:28px;border-radius:10px;
+      display:grid;place-items:center;
+      background: rgba(43,211,154,.14);
+      border:1px solid rgba(43,211,154,.25);
+      flex:0 0 auto;
+      font-size:14px;
+    }
+    .toc-btn b{
+      display:block;
+      font-size:12.5px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .toc-btn span{
+      color:var(--muted2);
+      font-size:11px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .toc-btn .chev{
+      color:var(--muted);
+      font-size:14px;
+      flex:0 0 auto;
+    }
+    .toc-foot{
+      margin-top:auto;
+      padding:12px 12px 14px;
+      border-top:1px solid var(--line2);
+      display:grid;
+      gap:10px;
+    }
+    .mini{
+      padding:10px 12px;
+      border:1px solid var(--line2);
+      border-radius: 14px;
+      background: rgba(5,18,12,.35);
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.35;
+    }
+
+    /* Main content */
+    .main{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      min-width:0;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(12,34,24,.78), rgba(10,28,20,.70));
+      border:1px solid var(--line2);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-head{
+      padding:14px 14px 10px;
+      border-bottom:1px solid var(--line2);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .card-head h3{
+      margin:0;
+      font-size:14px;
+      letter-spacing:.2px;
+    }
+    .card-head p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:12.5px;
+      max-width:80ch;
+      line-height:1.45;
+    }
+    .card-body{padding:14px}
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      align-items:start;
+    }
+    .box{
+      border:1px solid var(--line2);
+      background: rgba(5,18,12,.35);
+      border-radius: 14px;
+      padding:12px;
+    }
+    .box h4{
+      margin:0 0 8px;
+      font-size:13px;
+    }
+    .box p{
+      margin:0;
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.5;
+    }
+    .steps{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.55;
+    }
+    .steps li{margin:6px 0}
+    .kbd{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:2px 6px;
+      border-radius:8px;
+      border:1px solid var(--line2);
+      background: rgba(7,21,15,.55);
+      color:var(--ink);
+      white-space:nowrap;
+    }
+    .callout{
+      border:1px solid rgba(43,211,154,.35);
+      background: rgba(43,211,154,.10);
+      border-radius: 14px;
+      padding:12px;
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.5;
+    }
+    .callout b{color:var(--ink)}
+    a{color:var(--ink); text-decoration: underline; text-underline-offset: 3px}
+    a:hover{color:var(--accent)}
+    .divider{
+      height:1px;
+      background: var(--line2);
+      margin:12px 0;
+    }
+
+    /* Accordion */
+    .acc{
+      border:1px solid var(--line2);
+      background: rgba(5,18,12,.35);
+      border-radius: 14px;
+      overflow:hidden;
+    }
+    .acc button{
+      width:100%;
+      text-align:left;
+      padding:12px 12px;
+      border:0;
+      background:transparent;
+      color:var(--ink);
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .acc button:hover{background: rgba(43,211,154,.07)}
+    .acc .meta{
+      display:flex; align-items:center; gap:10px; min-width:0;
+    }
+    .acc .meta b{
+      display:block;
+      font-size:13px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .acc .meta span{
+      display:block;
+      color:var(--muted2);
+      font-size:12px;
+      margin-top:2px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .acc .panel{
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .18s ease;
+      border-top:1px solid var(--line2);
+    }
+    .acc .panel-inner{
+      padding:12px;
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.55;
+      display:grid;
+      gap:10px;
+    }
+
+    /* Copy box */
+    textarea{
+      width:100%;
+      border-radius: 12px;
+      border:1px solid var(--line2);
+      background: rgba(7,21,15,.55);
+      color:var(--ink);
+      outline:none;
+      font-family: var(--mono);
+      font-size:12px;
+      line-height:1.35;
+      padding:10px 11px;
+      resize: none;
+      min-height: 130px;
+      max-height: 220px;
+      overflow:auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copyRow{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      margin-top:10px;
+    }
+    .toast{
+      display:none;
+      color: var(--accent);
+      font-size:12px;
+    }
+    .toast.show{display:inline}
+
+    /* Views */
+    .view{display:none}
+    .view.active{display:block}
+
+    /* Mobile */
+    @media (max-width: 980px){
+      .wrap{grid-template-columns: 1fr}
+      .toc{position:relative; top:0; max-height:none}
+      .grid2{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="min-width:0">
+        <h1><span class="dot" aria-hidden="true"></span>User Manual — Blueprint App <span class="badge">Dark & Elegant</span> <span class="badge">Mobile-Friendly</span></h1>
+        <p class="sub">
+          This is a simple, beginner-friendly guide for using the Business & Entrepreneurship Blueprint app (dashboard + tabs).
+          Use the menu on the left to jump to any help section.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="button" id="btnExpandAll">Expand All</button>
+        <button class="btn" type="button" id="btnCollapseAll">Collapse All</button>
+        <button class="btn primary" type="button" id="btnCopyQuickStart">Copy Quick-Start</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- LEFT: Table of contents -->
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-head">
+        <div style="width:100%">
+          <h2>Manual Sections</h2>
+          <input class="search" id="tocSearch" type="text" placeholder="Filter help topics (e.g., chart, tabs, resources)..." />
+        </div>
+      </div>
+
+      <div class="toc-list" id="tocList">
+        <button class="toc-btn" data-target="v-overview" type="button">
+          <span class="left">
+            <span class="icon" aria-hidden="true">1</span>
+            <span style="min-width:0">
+              <b>Overview</b>
+              <span>What this app does</span>
+            </span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+
+        <button class="toc-btn" data-target="v-dashboard" type="button">
+          <span class="left">
+            <span class="icon" aria-hidden="true">2</span>
+            <span style="min-width:0">
+              <b>Main Dashboard</b>
+              <span>Revenue estimator + live chart</span>
+            </span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+
+        <button class="toc-btn" data-target="v-tabs" type="button">
+          <span class="left">
+            <span class="icon" aria-hidden="true">3</span>
+            <span style="min-width:0">
+              <b>Using the Tabs</b>
+              <span>Open/close + what’s inside</span>
+            </span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+
+        <button class="toc-btn" data-target="v-lists" type="button">
+          <span class="left">
+            <span class="icon" aria-hidden="true">4</span>
+            <span style="min-width:0">
+              <b>Ranked Lists</b>
+              <span>Click-to-expand items</span>
+            </span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+
+        <button class="toc-btn" data-target="v-competitors" type="button">
+          <span class="left">
+            <span class="icon" aria-hidden="true">5</span>
+            <span style="min-width:0">
+              <b>Competitors Tab</b>
+              <span>Clickable URLs</span>
+            </span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+
+        <button class="toc-btn" data-target="v-resources" type="button">
+          <span class="left">
+            <span class="icon" aria-hidden="true">6</span>
+            <span style="min-width:0">
+              <b>Resources Tab</b>
+              <span>Prompts + copy buttons</span>
+            </span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+
+        <button class="toc-btn" data-target="v-troubleshoot" type="button">
+          <span class="left">
+            <span class="icon" aria-hidden="true">7</span>
+            <span style="min-width:0">
+              <b>Troubleshooting</b>
+              <span>Common issues and fixes</span>
+            </span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+
+        <button class="toc-btn" data-target="v-quickstart" type="button">
+          <span class="left">
+            <span class="icon" aria-hidden="true">8</span>
+            <span style="min-width:0">
+              <b>Quick-Start Checklist</b>
+              <span>Do this first</span>
+            </span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <div class="toc-foot">
+        <div class="mini">
+          <b style="color:var(--ink)">Tip:</b> Your browser can search inside the page too:
+          press <span class="kbd">Ctrl</span> + <span class="kbd">F</span> (Windows) or
+          <span class="kbd">⌘</span> + <span class="kbd">F</span> (Mac).
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: Content -->
+    <section class="main" aria-label="Manual content">
+
+      <!-- OVERVIEW -->
+      <section class="card view active" id="v-overview">
+        <div class="card-head">
+          <div>
+            <h3>1) Overview</h3>
+            <p>
+              This app helps you plan and sell a business-focused digital product using a landing page and paid ads.
+              It gives you (A) a revenue estimator, (B) ranked product ideas, (C) competitor links, (D) blog ideas, (E) a step-by-step checklist, and (F) copy-ready build prompts.
+            </p>
+          </div>
+          <span class="badge">What it’s for</span>
+        </div>
+        <div class="card-body">
+          <div class="grid2">
+            <div class="box">
+              <h4>Main Goal</h4>
+              <p>
+                Quickly generate a realistic plan to launch a digital product and estimate what you could earn each month
+                based on your traffic, conversion rate, and price.
+              </p>
+            </div>
+            <div class="box">
+              <h4>What You Control</h4>
+              <p>
+                Your <b>price</b>, your <b>traffic</b> (paid ads), and your <b>conversion rate</b> (how strong your landing page is).
+              </p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="callout">
+            <b>Key Formula Used:</b><br/>
+            <span class="kbd">Monthly Revenue ≈ Daily Traffic × Conversion Rate × Price × 30</span><br/>
+            Conversion rate defaults to <b>2%</b> but you can change it anytime.
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section class="card view" id="v-dashboard">
+        <div class="card-head">
+          <div>
+            <h3>2) Main Dashboard</h3>
+            <p>
+              The dashboard shows a short business summary, lets you enter your price and daily traffic, then calculates estimated buyers and revenue.
+              The chart updates live when you change inputs.
+            </p>
+          </div>
+          <span class="badge">Calculator + Chart</span>
+        </div>
+        <div class="card-body">
+          <div class="acc">
+            <button type="button" class="acc-btn" aria-expanded="false">
+              <div class="meta">
+                <span class="icon" aria-hidden="true">A</span>
+                <div style="min-width:0">
+                  <b>Enter your inputs</b>
+                  <span>Price, daily traffic, conversion rate</span>
+                </div>
+              </div>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="panel">
+              <div class="panel-inner">
+                <ol class="steps">
+                  <li>Find the input box labeled <b>Planned Price</b> and type your product price (example: 29).</li>
+                  <li>Find <b>Estimated Daily Traffic</b> and type the number of visitors you expect per day from ads (example: 100).</li>
+                  <li>Leave <b>Conversion Rate</b> at 2% to start. Later, test 1%, 3%, and 5% scenarios.</li>
+                </ol>
+                <div class="callout">
+                  <b>Tip:</b> If you are new to paid ads, start with a conservative conversion rate (1–2%) and improve your landing page to raise it.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="acc">
+            <button type="button" class="acc-btn" aria-expanded="false">
+              <div class="meta">
+                <span class="icon" aria-hidden="true">B</span>
+                <div style="min-width:0">
+                  <b>Read your results</b>
+                  <span>Monthly revenue, monthly buyers, daily revenue</span>
+                </div>
+              </div>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="panel">
+              <div class="panel-inner">
+                <ul class="steps">
+                  <li><b>Monthly Revenue (Est.)</b> shows your expected monthly sales revenue.</li>
+                  <li><b>Monthly Buyers (Est.)</b> shows how many buyers per month the calculator predicts.</li>
+                  <li><b>Daily Revenue (Est.)</b> is the estimated average per day.</li>
+                </ul>
+                <div class="callout">
+                  <b>Reality check:</b> Results are estimates. Real outcomes depend on your offer quality, landing page, ad targeting, and price.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="acc">
+            <button type="button" class="acc-btn" aria-expanded="false">
+              <div class="meta">
+                <span class="icon" aria-hidden="true">C</span>
+                <div style="min-width:0">
+                  <b>Use the Scenario Preset</b>
+                  <span>Quickly test conservative vs strong conversions</span>
+                </div>
+              </div>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="panel">
+              <div class="panel-inner">
+                <ol class="steps">
+                  <li>Open the dropdown labeled <b>Scenario Preset</b>.</li>
+                  <li>Pick one: <b>Conservative (1%)</b>, <b>Starter (2%)</b>, <b>Strong (3%)</b>, or <b>Excellent (5%)</b>.</li>
+                  <li>The chart and KPI numbers update automatically.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="acc">
+            <button type="button" class="acc-btn" aria-expanded="false">
+              <div class="meta">
+                <span class="icon" aria-hidden="true">D</span>
+                <div style="min-width:0">
+                  <b>Understand the chart</b>
+                  <span>Compares 1%, 2%, 3%, 5% conversion</span>
+                </div>
+              </div>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="panel">
+              <div class="panel-inner">
+                <p>
+                  The chart shows four bars: <b>1%, 2%, 3%, 5%</b>. Each bar is your estimated monthly revenue at that conversion rate.
+                  Use it to set expectations and decide how much effort to put into improving the landing page.
+                </p>
+                <div class="callout">
+                  <b>Simple strategy:</b> If your numbers look low, you can improve revenue by increasing any one of these:
+                  traffic, conversion rate, or price.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TABS -->
+      <section class="card view" id="v-tabs">
+        <div class="card-head">
+          <div>
+            <h3>3) Using the Tabs</h3>
+            <p>
+              Tabs are on the left. They are <b>click-to-open</b> and <b>click again to close</b>.
+              When you close a tab, you return to the dashboard.
+            </p>
+          </div>
+          <span class="badge">Navigation</span>
+        </div>
+        <div class="card-body">
+          <div class="grid2">
+            <div class="box">
+              <h4>Open a Tab</h4>
+              <ol class="steps">
+                <li>Find the tab title on the left menu (example: <b>10 Digital Product Titles</b>).</li>
+                <li>Click it once to open the tab content on the right.</li>
+              </ol>
+            </div>
+            <div class="box">
+              <h4>Close a Tab</h4>
+              <ol class="steps">
+                <li>Click the same tab again to close it.</li>
+                <li>You will return to the <b>Main Dashboard</b>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="callout">
+            <b>Built-in filtering:</b> The tab menu includes a small search box. Type a word like “resources” or “blog” to quickly find the tab you want.
+          </div>
+        </div>
+      </section>
+
+      <!-- LISTS -->
+      <section class="card view" id="v-lists">
+        <div class="card-head">
+          <div>
+            <h3>4) Ranked Lists (Click-to-Expand)</h3>
+            <p>
+              The product titles and blog ideas are ranked. Each line is clickable and reveals extra details like estimated monthly searches and recommended next steps.
+            </p>
+          </div>
+          <span class="badge">Expand items</span>
+        </div>
+        <div class="card-body">
+          <div class="acc">
+            <button type="button" class="acc-btn" aria-expanded="false">
+              <div class="meta">
+                <span class="icon" aria-hidden="true">①</span>
+                <div style="min-width:0">
+                  <b>Digital Product Titles tab</b>
+                  <span>Click a title to see search estimate + what to include</span>
+                </div>
+              </div>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="panel">
+              <div class="panel-inner">
+                <ol class="steps">
+                  <li>Open <b>10 Digital Product Titles</b>.</li>
+                  <li>Click any title row (example: “Marketing Plan Template…”).</li>
+                  <li>A panel expands with: search estimate, why it ranks, and what to include.</li>
+                  <li>Click a different title to switch focus. Only one item expands at a time.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="acc">
+            <button type="button" class="acc-btn" aria-expanded="false">
+              <div class="meta">
+                <span class="icon" aria-hidden="true">②</span>
+                <div style="min-width:0">
+                  <b>Blog Ideas tab</b>
+                  <span>Click an idea to see search estimate + CTA suggestion</span>
+                </div>
+              </div>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="panel">
+              <div class="panel-inner">
+                <ol class="steps">
+                  <li>Open <b>10 Blog Ideas</b>.</li>
+                  <li>Click any blog idea row.</li>
+                  <li>The expanded panel shows estimated search interest and a suggested CTA to your paid product.</li>
+                </ol>
+                <div class="callout">
+                  <b>Pro tip:</b> Use each blog post as a “bridge” from Google search → landing page → purchase.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- COMPETITORS -->
+      <section class="card view" id="v-competitors">
+        <div class="card-head">
+          <div>
+            <h3>5) Competitors Tab</h3>
+            <p>
+              This tab provides 10 smaller competitors with clickable URLs. Use it to learn how others sell similar digital products and improve your own landing page.
+            </p>
+          </div>
+          <span class="badge">Research</span>
+        </div>
+        <div class="card-body">
+          <div class="grid2">
+            <div class="box">
+              <h4>How to Use It</h4>
+              <ol class="steps">
+                <li>Open <b>10 Competitors</b>.</li>
+                <li>Click <b>Visit</b> to open a competitor website in a new tab.</li>
+                <li>Take notes on their: price, product format, page layout, and proof.</li>
+              </ol>
+            </div>
+            <div class="box">
+              <h4>What to Copy (Ethically)</h4>
+              <ul class="steps">
+                <li>Copy structure (sections, order, clarity).</li>
+                <li>Copy “proof style” (testimonials, previews).</li>
+                <li>Do <b>not</b> copy their text word-for-word.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="callout">
+            <b>Quick scoring method:</b> For each competitor, rate from 1–5 on (1) clarity, (2) proof, (3) preview quality, (4) pricing, (5) CTA strength.
+            Then adjust your landing page to beat the top 3.
+          </div>
+        </div>
+      </section>
+
+      <!-- RESOURCES -->
+      <section class="card view" id="v-resources">
+        <div class="card-head">
+          <div>
+            <h3>6) Resources Tab</h3>
+            <p>
+              The Resources tab contains build instructions and AI prompts for different product types (planner, spreadsheet, eBook/guide, web app). Each prompt has a copy button.
+            </p>
+          </div>
+          <span class="badge">Copy-ready prompts</span>
+        </div>
+        <div class="card-body">
+          <div class="acc">
+            <button type="button" class="acc-btn" aria-expanded="false">
+              <div class="meta">
+                <span class="icon" aria-hidden="true">A</span>
+                <div style="min-width:0">
+                  <b>Choose your product type</b>
+                  <span>Planner, Spreadsheet, eBook/Guide, or Web App</span>
+                </div>
+              </div>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="panel">
+              <div class="panel-inner">
+                <ol class="steps">
+                  <li>Open <b>Resources</b>.</li>
+                  <li>Use the dropdown labeled <b>Choose Your Digital Product Type</b>.</li>
+                  <li>When you select a type, the prompts below update automatically.</li>
+                </ol>
+                <div class="callout">
+                  <b>Tip:</b> If you are selling from a landing page, always use the landing page prompt first so you can start collecting sales quickly.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="acc">
+            <button type="button" class="acc-btn" aria-expanded="false">
+              <div class="meta">
+                <span class="icon" aria-hidden="true">B</span>
+                <div style="min-width:0">
+                  <b>Copy prompts with one button</b>
+                  <span>Copy All Text → paste into your tool</span>
+                </div>
+              </div>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="panel">
+              <div class="panel-inner">
+                <ol class="steps">
+                  <li>Find a prompt box.</li>
+                  <li>Click <b>Copy All Text</b>.</li>
+                  <li>Paste into the target tool (Hostinger builder, ChatGPT, etc.).</li>
+                </ol>
+                <div class="callout">
+                  <b>If copy doesn’t work:</b> Your browser may block clipboard access. See troubleshooting section for the fix.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="acc">
+            <button type="button" class="acc-btn" aria-expanded="false">
+              <div class="meta">
+                <span class="icon" aria-hidden="true">C</span>
+                <div style="min-width:0">
+                  <b>Where the links go</b>
+                  <span>Gamma + Hostinger links</span>
+                </div>
+              </div>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="panel">
+              <div class="panel-inner">
+                <p>
+                  The Resources tab includes clickable links so you can open tools quickly:
+                </p>
+                <ul class="steps">
+                  <li><b>Gamma:</b> <a href="https://bit.ly/GammaDirect" target="_blank" rel="noopener noreferrer">https://bit.ly/GammaDirect</a></li>
+                  <li><b>Hostinger AI Website Builder:</b> <a href="https://bit.ly/3H4W2BF" target="_blank" rel="noopener noreferrer">https://bit.ly/3H4W2BF</a></li>
+                </ul>
+                <div class="callout">
+                  <b>Recommendation:</b> Build the landing page first, then build the product. This allows you to test demand early.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="box">
+            <h4>Sample “Quick Paste” Template</h4>
+            <p style="margin-bottom:10px">
+              Use this short format when you paste prompts into tools. Replace the bracketed items.
+            </p>
+            <textarea id="quickPaste" readonly spellcheck="false">Build this for Business & Entrepreneurship:
+Product: [template/toolkit/web app]
+Outcome: [what the buyer gets]
+Audience: [who it’s for]
+Style: Dark green + white, elegant, mobile-first
+Must-have: [features]
+CTA: [buy now / get the toolkit]</textarea>
+            <div class="copyRow">
+              <button class="btn primary" type="button" data-copy="quickPaste" data-toast="t1">Copy All Text</button>
+              <span class="toast" id="t1">Copied.</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TROUBLESHOOT -->
+      <section class="card view" id="v-troubleshoot">
+        <div class="card-head">
+          <div>
+            <h3>7) Troubleshooting</h3>
+            <p>
+              Quick fixes for common issues: chart not updating, copy button not working, and layout problems on mobile.
+            </p>
+          </div>
+          <span class="badge">Fixes</span>
+        </div>
+        <div class="card-body">
+          <div class="acc">
+            <button type="button" class="acc-btn" aria-expanded="false">
+              <div class="meta">
+                <span class="icon" aria-hidden="true">1</span>
+                <div style="min-width:0">
+                  <b>The chart does not update</b>
+                  <span>Most common cause: cached old file</span>
+                </div>
+              </div>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="panel">
+              <div class="panel-inner">
+                <ol class="steps">
+                  <li>Hard refresh the page: <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">R</span> (Windows) or <span class="kbd">⌘</span> + <span class="kbd">Shift</span> + <span class="kbd">R</span> (Mac).</li>
+                  <li>Make sure your inputs are valid numbers (no blanks, no negative values).</li>
+                  <li>If hosted on Vercel, confirm you deployed the latest build and the correct HTML file.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="acc">
+            <button type="button" class="acc-btn" aria-expanded="false">
+              <div class="meta">
+                <span class="icon" aria-hidden="true">2</span>
+                <div style="min-width:0">
+                  <b>Copy button doesn’t work</b>
+                  <span>Browser permissions or non-HTTPS hosting</span>
+                </div>
+              </div>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="panel">
+              <div class="panel-inner">
+                <ul class="steps">
+                  <li>Clipboard copy works best on <b>HTTPS</b> sites. If testing locally, copy may be blocked.</li>
+                  <li>Try a different browser (Chrome is usually best for clipboard permissions).</li>
+                  <li>If blocked, click inside the prompt text and manually select + copy.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="acc">
+            <button type="button" class="acc-btn" aria-expanded="false">
+              <div class="meta">
+                <span class="icon" aria-hidden="true">3</span>
+                <div style="min-width:0">
+                  <b>Tabs look too narrow or too wide</b>
+                  <span>Responsive layout behavior</span>
+                </div>
+              </div>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="panel">
+              <div class="panel-inner">
+                <p>
+                  On wide screens, the layout is <b>30% menu</b> and <b>70% content</b>.
+                  On small screens, it stacks (menu on top, content below) so it stays readable.
+                </p>
+                <div class="callout">
+                  <b>Tip:</b> That stacking is normal and is part of “mobile responsive” design.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- QUICK START -->
+      <section class="card view" id="v-quickstart">
+        <div class="card-head">
+          <div>
+            <h3>8) Quick-Start Checklist</h3>
+            <p>
+              If you do nothing else, follow these steps first. This is the fastest path to turning the app output into sales.
+            </p>
+          </div>
+          <span class="badge">Fast path</span>
+        </div>
+        <div class="card-body">
+          <div class="callout">
+            <b>Quick Start (10–20 minutes):</b>
+            <ol class="steps">
+              <li>Go to the <b>Main Dashboard</b> and test 2–3 price/traffic scenarios.</li>
+              <li>Open <b>10 Digital Product Titles</b> and pick your top 1–2.</li>
+              <li>Open <b>10 Competitors</b> and study the top 3 pages for structure and proof.</li>
+              <li>Open <b>Resources</b> → copy the <b>Hostinger AI Website Builder landing page prompt</b> and build the landing page.</li>
+              <li>Only after the landing page is ready, build your product v1 (template/toolkit/web app).</li>
+              <li>Run a small ad test and track results weekly.</li>
+            </ol>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="box">
+            <h4>Copyable Quick-Start Text</h4>
+            <p style="margin-bottom:10px">Click copy and paste into your notes.</p>
+            <textarea id="qs" readonly spellcheck="false">QUICK START
+1) Dashboard: test price + traffic scenarios (use 1–3% conversion).
+2) Pick 1 product title.
+3) Review 3 competitors to copy page structure (not text).
+4) Resources: build landing page with Hostinger prompt.
+5) Build product v1 (small + focused).
+6) Run a 3–5 day paid ad test; improve weekly.</textarea>
+            <div class="copyRow">
+              <button class="btn primary" type="button" data-copy="qs" data-toast="t2">Copy All Text</button>
+              <span class="toast" id="t2">Copied.</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script>
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    // Views
+    const tocBtns = $$("#tocList .toc-btn");
+    function showView(id){
+      $$(".view").forEach(v => v.classList.remove("active"));
+      const el = document.getElementById(id);
+      if(el){
+        el.classList.add("active");
+        el.scrollIntoView({behavior:"smooth", block:"start"});
+      }
+    }
+    tocBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        showView(btn.getAttribute("data-target"));
+      });
+    });
+
+    // Filter TOC
+    $("#tocSearch").addEventListener("input", (e) => {
+      const q = (e.target.value || "").trim().toLowerCase();
+      tocBtns.forEach(btn => {
+        const t = btn.innerText.toLowerCase();
+        btn.style.display = t.includes(q) ? "" : "none";
+      });
+    });
+
+    // Accordions
+    function closeAllAccordions(){
+      $$(".acc-btn").forEach(b => b.setAttribute("aria-expanded","false"));
+      $$(".acc .panel").forEach(p => p.style.maxHeight = "0px");
+    }
+    function openAllAccordions(){
+      $$(".acc-btn").forEach(b => b.setAttribute("aria-expanded","true"));
+      $$(".acc .panel").forEach(p => {
+        const inner = p.querySelector(".panel-inner");
+        p.style.maxHeight = (inner.scrollHeight + 18) + "px";
+      });
+    }
+
+    $$(".acc").forEach(acc => {
+      const btn = acc.querySelector(".acc-btn");
+      const panel = acc.querySelector(".panel");
+      const inner = acc.querySelector(".panel-inner");
+      btn.addEventListener("click", () => {
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", expanded ? "false" : "true");
+        panel.style.maxHeight = expanded ? "0px" : (inner.scrollHeight + 18) + "px";
+      });
+    });
+
+    $("#btnExpandAll").addEventListener("click", openAllAccordions);
+    $("#btnCollapseAll").addEventListener("click", closeAllAccordions);
+
+    // Copy helpers
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        return true;
+      }catch(e){
+        // fallback
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        return true;
+      }
+    }
+
+    function fitTextarea(ta){
+      ta.style.height = "auto";
+      const h = ta.scrollHeight + 4;
+      const clamped = Math.max(130, Math.min(220, h));
+      ta.style.height = clamped + "px";
+    }
+    $$("textarea").forEach(fitTextarea);
+
+    $$("button[data-copy]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-copy");
+        const toast = document.getElementById(btn.getAttribute("data-toast"));
+        const txt = document.getElementById(id).value;
+        await copyText(txt);
+        toast.classList.add("show");
+        setTimeout(()=>toast.classList.remove("show"), 1200);
+      });
+    });
+
+    $("#btnCopyQuickStart").addEventListener("click", async () => {
+      const text = $("#qs").value;
+      await copyText(text);
+    });
+  </script>
+</body>
+</html>
+```
